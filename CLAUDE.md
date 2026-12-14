@@ -150,7 +150,16 @@ git commit -m "Update website content"
 git push origin main
 ```
 
-If working on a local `master` branch instead, push with `git push origin master:main`, or open a PR from `master` to `main` (as in PR #1). Fetch and merge `origin/main` first if the push is rejected.
+### Standard update workflow (local `master` → GitHub `main`)
+
+Tai works on the local `master` branch only (there is no local `main`, and Tai prefers it that way). Pages deploys from `origin/main`, so pushing to `origin/master` does NOT update the site. For any website update:
+
+1. Edit files in `docs/`.
+2. `git add docs/` and `git commit -m "<describe the change>"` on `master`.
+3. `git push origin master:main` (never plain `git push` or `git push origin master`).
+4. Wait 1–2 minutes; the change appears at https://tai-le.com. Hard-refresh (Ctrl+Shift+R) if the old version shows.
+
+If the push is rejected, `main` has commits not in local `master`: run `git fetch origin && git merge origin/main`, then push again. Only files under `docs/` affect the site; `CLAUDE.md` and `Plan/` are repo-root files and are not served. Commit and push only when Tai asks.
 
 To replace the CV, overwrite `docs/Tai_Le_CV.pdf` (exact filename, case-sensitive) and push; no HTML change is needed. Hard-refresh (Ctrl+Shift+R) to bypass browser PDF caching.
 

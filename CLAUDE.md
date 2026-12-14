@@ -1,7 +1,7 @@
-# Personal Website — taishle.github.io
+# Personal Website — tai-le.com
 
 ## Overview
-This is Tai Le's personal academic website, hosted at `taishle.github.io` via GitHub Pages. The site is built with plain HTML/CSS/JS — no frameworks, no build step. All pages are self-contained (CSS and JS embedded per-page).
+This is Tai Le's personal academic website, live at `tai-le.com` (custom domain) and hosted via GitHub Pages from the `taishle/taishle.github.io` repository. `taishle.github.io` is kept only as a noindex/canonical fallback pointing to `tai-le.com`. The site is built with plain HTML/CSS/JS — no frameworks, no build step. All pages are self-contained (CSS and JS embedded per-page).
 
 **Owner:** Tai Le (taile@mit.edu)  
 **Position:** Biswas Postdoctoral Fellow, MIT Perceptual Engineering Lab / MIT HEALS Collaborative (start: July 2026)  
@@ -12,8 +12,11 @@ This is Tai Le's personal academic website, hosted at `taishle.github.io` via Gi
 
 ## File Structure
 
+The repo root holds `CLAUDE.md` and `Plan/`; the site itself lives in `docs/` (the GitHub Pages source folder).
+
 ```
-taishle.github.io/
+docs/
+├── CNAME                       # Custom domain (tai-le.com) — do not delete
 ├── index.html                  # Home page — bio, photo, news, links
 ├── publications.html           # All publications (journal, conference, book chapters)
 ├── research.html               # Research projects with descriptions and images
@@ -126,22 +129,32 @@ Common badge emojis: 🎉 announcement, 📄 paper, 💰 grant/funding, 🏆 awa
 
 ## How to Update the Profile Photo
 
-1. Add a square-cropped JPG to `taishle.github.io/images/` (recommended: 400×400px, < 200KB)
+1. Add a square-cropped JPG to `docs/images/` (recommended: 400×400px, < 200KB)
 2. In `index.html`, update the `<img src="images/...">` in the profile section
 
 ---
 
 ## Deployment
 
-The site deploys automatically via GitHub Pages on push to the `main` branch of the `taishle/taishle.github.io` repository.
+The site deploys automatically via GitHub Pages ("deploy from a branch", no Actions workflow or build step):
+
+- **Repository:** `taishle/taishle.github.io`
+- **Source:** branch `main`, folder `/docs`
+- **Custom domain:** `tai-le.com` (set by `docs/CNAME`; HTTPS enforced)
+
+Pushing to `main` triggers a rebuild, which takes 1–2 minutes. Commits use `taile@mit.edu` (set in this repo's local git config; the global email differs).
 
 ```bash
-git add .
+git add docs/
 git commit -m "Update website content"
 git push origin main
 ```
 
-The live site is at: **https://taishle.github.io**
+If working on a local `master` branch instead, push with `git push origin master:main`, or open a PR from `master` to `main` (as in PR #1). Fetch and merge `origin/main` first if the push is rejected.
+
+To replace the CV, overwrite `docs/Tai_Le_CV.pdf` (exact filename, case-sensitive) and push; no HTML change is needed. Hard-refresh (Ctrl+Shift+R) to bypass browser PDF caching.
+
+The live site is at: **https://tai-le.com**
 
 ---
 
